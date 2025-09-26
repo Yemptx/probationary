@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 20% 97.5%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 180 100% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 38 92% 50%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 180 100% 30%;
+    --radius: 0.5rem;
+
+    --sidebar-background: 240 10% 3.9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 180 70% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 180 75% 55%;
+  }
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 180 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 38 92% 50%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 180 75% 55%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-body; }
+  h1,h2,h3,h4,h5,h6 { @apply font-headline; }
+}
+
+/* =======================
+   DayPicker: rigid grid
+   ======================= */
+@layer components {
+  /* Responsive-but-clamped cell size + gaps */
+  .rdp-custom {
+    --rdp-cell-size: clamp(80px, 9vw, 96px);
+    --rdp-gap: clamp(6px, .9vw, 10px);
+  }
+
+  .rdp-custom .rdp-month { width: 100%; }
+
+  /* Equal column widths, stable rows */
+  .rdp-custom .rdp-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: var(--rdp-gap);
+  }
+
+  /* Row height set here — every row identical */
+  .rdp-custom .rdp-cell {
+    padding: 0;
+    height: var(--rdp-cell-size);
+  }
+
+  .rdp-custom .rdp-day {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+  }
+
+  /* Neutralize the internal button completely so it never alters size */
+  .rdp-custom .rdp-day_button {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+    border-radius: 12px;
+    box-sizing: border-box; /* selection border doesn’t change size */
+    -webkit-appearance: none;
+            appearance: none;
+  }
+  .rdp-custom .rdp-day_button:focus-visible { outline: 0; box-shadow: none; }
+}

@@ -1,0 +1,24 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Deny all reads and writes by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Allow a signed-in user to query the 'users' collection group to find their own user document.
+    // This is essential for the initial sign-in process to retrieve tenant and role information.
+    match /{path=**}/users/{userId} {
+      allow get: if request.auth.uid == userId;
+      allow list: if request.auth.uid == resource.data.uid; // Allows collectionGroup query
+    }
+
+    // Rules for tenant-specific data.
+    // Access is granted if the user's custom token contains a tenantId that matches the document's tenant.
+    match /tenants/{tenantId}/{document=**} {
+      allow read, write: if request.auth.token.tenantId == tenantId;
+    }
+  }
+}
